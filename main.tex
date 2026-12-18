@@ -62,7 +62,7 @@
 \fancyhf{}
 \fancyhead[L]{專業排版與設計期末考題}
 \fancyhead[R]{股票市場}
-\fancyfoot[C]{\thepage}
+\fancyfoot[C]{第 \thepage\ 頁}
 \setlength{\headheight}{15pt}
 
 \title{\textbf{股票市場}\vspace{1em}}
@@ -75,6 +75,7 @@
 \begin{document}
 
 \begin{titlepage}
+  \thispagestyle{fancy}
   \centering
   \vspace*{2cm}
   \includegraphics[width=0.22\textwidth]{figures/tku-logo.png}\par
@@ -91,10 +92,9 @@
   November 13, 2026
 \end{titlepage}
 
-\pagenumbering{roman}
+\setcounter{page}{2}
 \tableofcontents
 \clearpage
-\pagenumbering{arabic}
 
 \input{chap1/chap1.tex}
 
