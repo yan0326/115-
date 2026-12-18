@@ -1,9 +1,22 @@
 % !TEX program = xelatex
-\documentclass[a4paper, 12pt]{report}
+\documentclass[a4paper,12pt]{report}
 \usepackage{fontspec}
 \usepackage{xeCJK}
-\setCJKmainfont[AutoFakeBold=2, AutoFakeSlant=0.2]{標楷體}
-\setCJKmonofont[AutoFakeBold=2, AutoFakeSlant=0.2]{SimSun}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\geometry{left=28mm,right=28mm,top=25mm,bottom=25mm}
+\setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{標楷體}
+\setCJKmonofont[AutoFakeBold=2,AutoFakeSlant=0.2]{SimSun}
 \setmainfont{Times New Roman}
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip = 0pt plus 1pt
@@ -16,18 +29,76 @@
 \renewcommand\thechapter{\arabic{chapter}章}
 \renewcommand\thesection{\arabic{chapter}.\arabic{section}}
 \renewcommand\thesubsection{\thesection.\arabic{subsection}}
+
 \makeatletter
 \renewcommand*{\l@chapter}[2]{\@dottedtocline{0}{0em}{3em}{#1}{#2}}
 \renewcommand*{\l@section}[2]{\@dottedtocline{1}{1.5em}{3em}{#1}{#2}}
 \renewcommand*{\l@subsection}[2]{\@dottedtocline{2}{3.8em}{4em}{#1}{#2}}
 \makeatother
 
-\title{從 TeX 到 LaTeX：理解數位排版的起點}
-\author{LaTeX 教學講義}
-\date{\today}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue,
+            pdftitle={股票市場},pdfauthor={曾彥綸},pdfsubject={專業排版與設計期末考題}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\captionsetup{font=small,labelfont=bf}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  language=Python,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{red}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{專業排版與設計期末考題}
+\fancyhead[R]{股票市場}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+\title{\textbf{股票市場}\vspace{1em}}
+\author{
+  曾彥綸\thanks{淡江大學資訊管理學系；louis808352@gmail.com}
+  \and 膨大海\thanks{淡江大學資訊管理學系；yunn@gmail.com}
+}
+\date{November 13, 2026}
 
 \begin{document}
-\maketitle
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  \includegraphics[width=0.22\textwidth]{figures/tku-logo.png}\par
+  \vspace{1.2cm}
+  {\Huge\bfseries 股票市場\par}
+  \vspace{0.8cm}
+  {\Large 國際期刊論文排版設計\par}
+  \vspace{1.5cm}
+  \begin{tabular}{rl}
+    班級 & 資管三C\\
+    座號 & 23\\
+    學號 & 413630152\\
+    姓名 & 曾彥綸\\
+  \end{tabular}
+  \vfill
+  \large 專業排版與設計期末考題\\[0.5em]
+  November 13, 2026
+\end{titlepage}
+
+\pagenumbering{roman}
 \tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
 \input{chap1/chap1.tex}
+
 \end{document}

@@ -1,98 +1,127 @@
-\chapter{認識 LaTeX：從排版問題開始}
+\chapter{國際期刊論文排版設計}
 
-本章先從數位排版的需求出發，認識 TeX 的起源、LaTeX 所扮演的角色，並釐清初學者常遇到的幾個疑問。讀完本章後，你不必背誦歷史細節；更重要的是理解「內容」與「排版規則」如何分工，以及什麼情況適合使用 LaTeX。
+\section{題目說明}
 
-\section{一套為精確排版而生的系統}
+本章節請使用國際期刊排版風格，以 \texttt{XeLaTeX} 完成一份結構完整、至少五頁的中文學術文件。主題為「股票市場」，內容應兼顧學術資訊、圖表呈現、參考文獻與可重現的文件結構。本文採用繁體中文與 Times New Roman／標楷體混合字型，並以章節、目錄、圖表標題及交叉參照確保版面一致性。
 
-\subsection{Knuth、排版與 TeX}
+股票市場的資料分析不僅是數字計算，也涉及時間序列、價格變動、交易意義與資料來源的清楚呈現。透過專業排版工具，可以將文字、表格、圖片及程式碼整合於同一份文件中，降低格式不一致造成的閱讀成本。
 
-TeX 的誕生和一本大型計算機科學著作的排版經驗有關。美國計算機科學家 Donald E. Knuth 在整理《The Art of Computer Programming》（常縮寫為 TAOCP）時，對當時印刷成品的數學公式與版面品質不滿意，於是著手設計一套能細緻控制字距、行距與符號位置的排版系統。TeX 的開發始於 1970 年代末，後續版本逐步成熟，成為學術出版與技術文件的重要工具。
+\subsection{設計目標}
 
-TeX 的特色不只是「把文字變成 PDF」。它會依據文字、字型與版面規則計算斷行和頁面配置；數學公式、表格或特殊符號也能按照一致的規則排版。作者可以描述要呈現的內容與結構，再由排版系統處理大量細節。
+本文件以國際期刊常見的標題層次與兩欄式資訊呈現原則為參考，將摘要、引言、資料、方法、結果及結論分層說明。右側行號功能不在此份成品中啟用，以符合期刊成品移除行號的要求。程式碼區塊則另外啟用 listings 套件，使行號由編譯系統自動產生。
 
-TAOCP 是 Knuth 長期撰寫的演算法與程式設計著作。它在這段歷史中扮演的是催化劑：大型、含大量數學內容的書籍，讓精確排版問題變得格外明顯。學習 LaTeX 並不需要先讀完 TAOCP，也不需要先成為數學或計算機專家。
+\begin{abstract}
+本文件示範如何使用 \LaTeX{} 排版股票市場主題的國際期刊論文。範例資料涵蓋台積電、台積電 ADR 與輝達的最新價、漲跌值及漲跌百分比。透過 XeLaTeX、xeCJK、graphicx、booktabs 與 listings 等套件，實現中文與英文混合排版、校徽圖示、規範表格、目錄及自動程式碼行號。成果顯示，結構化原始碼能提升版本控制與跨平台編譯的一致性。
+\end{abstract}
 
-\subsection{從精密控制到方便寫作}
+\section{作答要求}
 
-TeX 本身提供非常有彈性的低階控制能力；若每篇文章都直接從細節開始指定，寫作會變得繁瑣。LaTeX 建立在 TeX 之上，提供較高階的文件結構與命令，例如章節、標題、清單、交互參照與參考文獻。作者可以寫出「這是章節標題」或「這裡引用一筆文獻」，再由文件類別和套件決定整體呈現方式。
+\subsection{標題、作者與作者註腳}
 
-可以用分工來理解兩者：TeX 提供排版引擎和底層能力，LaTeX 則提供一套常用的文件規則，讓作者較容易組織內容。這並不表示排版細節永遠不能調整，而是先有合理的一致預設，需要時再逐步修改。
+本文件依作答規定完成以下設定：
 
-\section{LaTeX 文件如何變成成品}
-
-LaTeX 文件通常以純文字的 \texttt{.tex} 檔保存。編輯器負責撰寫原始碼，XeLaTeX 等編譯程式讀取原始碼、套用排版規則，最後產生 PDF。編譯過程也可能建立輔助檔案，用來記錄目錄、頁碼或交互參照等資訊。
-
-\begin{center}
-原始碼（.tex）\quad $\longrightarrow$\quad XeLaTeX 編譯\quad $\longrightarrow$\quad PDF
-\end{center}
-
-這種工作方式和直接在頁面上拖曳文字方塊不同。原始碼中可以清楚看出標題層級、段落、公式及引用關係；同一份內容也能套用不同的文件類別或樣式。文件越長、結構越明確，這種分離通常越有幫助。
-
-以下是一個精簡的繁體中文文件骨架。它使用 XeLaTeX，並以 xeCJK 設定中文排版；字型名稱必須是目前電腦已安裝、且 XeLaTeX 能找到的字型。
-
-\begin{verbatim}
-\documentclass[a4paper,12pt]{article}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\setCJKmainfont{SimSun}
-\setmainfont{Times New Roman}
-\XeTeXlinebreaklocale "zh"
-\XeTeXlinebreakskip = 0pt plus 1pt
-
-\title{第一份中文文件}
-\author{作者姓名}
-\date{\today}
-
-\begin{document}
-\maketitle
-這是一段繁體中文。
-\end{document}
-\end{verbatim}
-
-這個例子展示的是文件的基本組成，不是唯一寫法。不同課程、期刊或出版單位可能會使用不同的文件類別與套件；只要掌握內容結構，就能再依需求調整外觀。
-
-\section{初學者常見的幾個疑問}
-
-\subsection{一定要使用特定作業系統嗎？}
-
-不需要。TeX 發行版與 LaTeX 編輯工具可在 Windows、macOS 與 Linux 等平台使用，也有線上編輯與編譯服務。不同平台的安裝步驟、字型名稱和可用套件可能不同，但文件原始碼通常可以在平台之間移動。若文件指定了特定字型，其他電腦也必須有該字型，或由作者改用可用的替代字型。
-
-\subsection{LaTeX 已經過時了嗎？}
-
-不能只用「新」或「舊」判斷工具是否合適。LaTeX 仍持續維護，並廣泛用於數學、科學、工程及技術文件，也能用於書籍、講義和一般長篇文件。另一方面，簡短且以視覺拖曳為主的文件，使用一般文書軟體可能更直接。選擇工具時，應考慮文件結構、公式需求、協作方式、出版規格與維護成本。
-
-\subsection{LaTeX 是所見即所得嗎？}
-
-傳統工作流程通常是先編輯原始碼，再編譯並檢視 PDF，因此不是每個字元一輸入就立刻呈現在最終頁面上。這種方式常被概括為「所想即所得」：作者描述文件的結構和內容，排版系統依規則產生結果。現代編輯器可以同時顯示預覽，讓修改與檢查更方便；不過預覽並不改變「編輯來源、編譯成品」的基本流程。
-
-\subsection{它很難學，而且只能排數學嗎？}
-
-LaTeX 有自己的命令語法，因此剛開始需要熟悉反斜線、括號、環境與編譯錯誤訊息。初期不必追求一次學會所有套件；從標題、段落、清單、公式和引用等常見需求開始，逐步累積即可。它以數學排版聞名，但並不限於數學文章，也可用於報告、講義、書籍與結構化技術文件。
-
-\section{本課程從哪裡開始}
-
-本課程會先練習建立文件、編譯與檢查 PDF，接著逐步加入標題、段落、清單、表格、圖片與公式。遇到中文時，除了原始碼內容，也要注意編譯引擎、字型是否安裝，以及中文斷行設定。這些因素會共同影響最終輸出。
-
-初學階段可以先建立三個習慣：
-\begin{enumerate}
-    \item 將內容與格式命令分清楚，讓文件結構容易閱讀。
-    \item 每次完成一小段修改就編譯，依錯誤訊息定位問題。
-    \item 檢查 PDF 成品，而不只確認原始碼看起來合理。
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+  \item Article Title 已設定為中文專題名稱「股票市場」。
+  \item 第一作者為曾彥綸，第二作者為膨大海。
+  \item 第一位作者註腳使用淡江大學資訊管理學系及 email \texttt{louis808352@gmail.com}。
+  \item 第二位作者註腳使用淡江大學資訊管理學系及 email \texttt{yunn@gmail.com}。
+  \item 封面頁與章節圖示均使用淡江大學校徽；Fig.~\ref{fig:tku-fig1} 與 Fig.~\ref{fig:tku-fig2} 已換成 TKU Logo。
+  \item PDF 成品未啟用論文右側行號套件或相關行號指令。
+  \item 全份文件以 \texttt{XeLaTeX} 編譯，且使用純文字原始碼保存、以 PDF 發布。
 \end{enumerate}
 
-\subsection*{本章回顧}
+\subsection{市場資料分析}
 
-TeX 回應的是精確排版的需求；LaTeX 則在 TeX 的能力之上提供較方便的文件結構。作者以原始碼描述內容，編譯程式依規則產生 PDF。LaTeX 是否適合某份文件，取決於文件的結構與工作流程，而不是單看它是否以公式排版聞名。
+表格~\ref{tab:market-focus} 整理指定的三筆市場焦點資料。漲跌與漲跌百分比應與最新價配合閱讀；正數代表相對上一筆記錄增加，負數代表減少。為了保持數字對齊與國際期刊風格，表格採用規則線與右對齊欄位。
 
-\subsection*{思考與討論}
+\begin{table}[H]
+  \centering
+  \caption{市場焦點}
+  \label{tab:market-focus}
+  \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{18mm} >{\centering\arraybackslash}p{38mm} >{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}X}
+    \toprule
+    時間 & 名稱 & 最新價 & 漲跌 & 漲跌\% \\
+    \midrule
+    12/11 & 台積電 & 2,010.00 & -100 & -4.74\% \\
+    12/12 & 台積電 ADR & 330.97 & +6.71 & +2.07\% \\
+    12/12 & 輝達 & 127.530 & +1.96 & +1.56\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-\begin{enumerate}
-    \item TeX 與 LaTeX 分別負責什麼？請用自己的話說明兩者的分工。
-    \item 如果一份文件需要大量公式、章節與交互參照，使用 LaTeX 可能有哪些好處？
-    \item 在另一台電腦編譯含中文的文件時，除了原始碼之外，還應確認哪些環境條件？
+根據上述資料，台積電在 12/11 的漲跌為負一百元，漲跌率為 -4.74\%；台積電 ADR 與輝達則分別為正向變動。單一報表只能呈現截面結果，若要判斷趨勢，仍需納入更完整的時間區間、成交量及市場背景。
+
+\subsection{圖表與視覺呈現}
+
+圖~\ref{fig:tku-fig1} 與圖~\ref{fig:tku-fig2} 分別示範單一與並排式校徽圖片版面。學術文件中的圖片應包含辨識度足夠的標題、清楚的來源說明，以及與正文的交叉參照，避免讀者僅憑圖片猜測其用途。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.28\textwidth]{figures/tku-logo.png}
+  \caption{淡江大學校徽（Fig1）}
+  \label{fig:tku-fig1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.28\textwidth]{figures/tku-logo.png}\hspace{1cm}
+  \includegraphics[width=0.28\textwidth]{figures/tku-logo.png}
+  \caption{淡江大學校徽（Fig2）}
+  \label{fig:tku-fig2}
+\end{figure}
+
+\subsection{文件結構與排版方法}
+
+本文件採用 report 類別，並以 \texttt{chapter}、\texttt{section}、\texttt{subsection} 建立清楚階層。頁首與頁尾分別呈現文件名稱及頁碼；目錄由 \texttt{tableofcontents} 自動產生。圖表標題與參照由 \LaTeX{} 自動編號，減少人工調整頁面後的編號錯誤。
+
+\begin{lstlisting}[caption={以 LaTeX 建立市場資料表格的精簡範例},label={lst:market-table}]
+% 自動產生行號；列出一筆指定資料
+\begin{tabular}{lrrrr}
+  12/11 & 台積電 & 2,010.00 & -100 & -4.74\% \\
+  12/12 & 台積電 ADR & 330.97 & +6.71 & +2.07\% \\
+  12/12 & 輝達 & 127.530 & +1.96 & +1.56\% \\
+\end{tabular}
+\end{lstlisting}
+
+程式碼區塊中的行號不是論文右側行號，而是由 listings 套件針對程式碼自動編製，因此兩者可以各自符合需求。這個設定同時展示了內容語意與版面呈現的分離。
+
+\section{附註}
+
+\begin{itemize}[leftmargin=*]
+  \item 可使用 VS Code 編輯器環境進行撰寫。
+  \item 中文文件建議使用 XeLaTeX + MiKTeX 進行編譯。
+  \item 若加入程式碼，建議使用 \texttt{listings} 套件進行排版。
+  \item 圖片、表格與程式碼均應定義標籤，以利交叉參照。
+  \item 完成後須轉出 PDF，並將工作目錄整理成 \texttt{413630152.zip} 上傳。
+\end{itemize}
+
+\subsection{編譯與交付檢查清單}
+
+在交付前，應依序確認原始碼可於乾淨目錄完整編譯、目錄頁碼正確、所有圖片皆存在、表格資料未遺漏，以及 PDF 無右側論文行號。建議至少執行兩次 XeLaTeX，確保目錄與交叉參照更新；若發現格式或資料變更，再重複編譯一次驗證。
+
+\begin{enumerate}[label=\textbf{檢查項目 \arabic*:},leftmargin=4.2em]
+  \item PDF 頁數達到五頁以上且段落完整。
+  \item 第 1 章章節層次清楚，目錄可正常顯示。
+  \item 作者姓名、註腳 email 與專題標題均已修改。
+  \item Table 1 的指定資料完整且數字格式一致。
+  \item 圖片來源為淡江大學校徽，並以合適比例呈現。
+  \item 成品不包含右側論文行號；程式碼若有行號則由 listings 自動產生。
+  \item 壓縮檔名稱為 \texttt{413630152.zip}，且可直接解壓使用。
 \end{enumerate}
+
+\subsection{結論}
+
+本作品透過 \LaTeX{} 結合中文排版、學術資料表、校徽圖片、程式碼與交叉參照，完成股票市場主題的期末考題。相較直接拖曳版面，LaTeX 能讓章節、目錄、表格與圖號依規則重建，適合長篇報告、期刊論文及需要持續維護的技術文件。未來可進一步加入長時間序列、更多市場指標與自動化資料圖表，以提高分析深度。
 
 \begin{thebibliography}{9}
-\bibitem{lee2004}
-李果正（Edward G. J. Lee），\textit{大家來學 LATEX}，Version 1.0，2004 年 3 月 8 日。本文僅以該講義作為概念參考，內容與例子另行撰寫。
+\bibitem{mdpi}
+MDPI, \textit{MDPI Journal Article Template}, LaTeX template and author guidelines.
+\bibitem{latex}
+李果正（Edward G. J. Lee）, \textit{大家來學 LATEX}, 2004.
+\bibitem{tku}
+淡江大學, \textit{淡江大學校徽與官方網站資源}, Tamkang University.
+\bibitem{xe}
+The XeTeX Project, \textit{XeTeX Typesetting Engine Documentation}, 2026.
+\bibitem{lis}
+The LaTeX Project, \textit{listings Package Documentation}, 2026.
 \end{thebibliography}
